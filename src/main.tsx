@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import './style.css'
 
-import { projects } from './projects'
+import { projectGroups } from './projects'
 
 function Portfolio() {
   return <>
@@ -15,12 +15,18 @@ function Portfolio() {
       </section>
       <section id="work">
         <h2>Project directory</h2>
-        <table className="projects">
-          <thead><tr><th scope="col">Project</th><th scope="col">Technologies</th></tr></thead>
-          <tbody>{projects.map(([name, technologies]) => (
-            <tr key={name}><th scope="row">{name}</th><td>{technologies}</td></tr>
-          ))}</tbody>
-        </table>
+        {projectGroups.map(group => (
+          <article className="work-group" key={group.title}>
+            <h3>{group.title} <small>({group.projects.length})</small></h3>
+            <p>{group.description}</p>
+            <table className="projects" aria-label={group.title}>
+              <thead><tr><th scope="col">Project</th><th scope="col">Technologies</th></tr></thead>
+              <tbody>{group.projects.map(([name, technologies]) => (
+                <tr key={name}><th scope="row">{name}</th><td>{technologies}</td></tr>
+              ))}</tbody>
+            </table>
+          </article>
+        ))}
       </section>
       <section id="experience"><h2>Experience</h2>
         <article><p className="label">2026 – Present</p><h3>Head of Digital Innovation and Information Data Division</h3><p>Office for National Education Standards and Quality Assessment (ONESQA)</p></article>
