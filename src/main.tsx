@@ -5,7 +5,7 @@ import { projectGroups } from './projects'
 
 function Portfolio() {
   return <>
-    <header><a href="#about">Vikornsak Raknoo</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a></nav></header>
+    <header><a href="#about">Vikornsak Raknoo</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
     <main>
       <section id="about" className="intro">
         <div><p className="label">Digital innovation · Data · AI</p><h1>Vikornsak<br/><i>Raknoo</i></h1>
@@ -31,6 +31,11 @@ function Portfolio() {
       <section id="experience"><h2>Experience</h2>
         <article><p className="label">2026 – Present</p><h3>Head of Digital Innovation and Information Data Division</h3><p>Office for National Education Standards and Quality Assessment (ONESQA)</p></article>
         <article><p className="label">2024 – 2026</p><h3>Computer Specialist</h3><p>Information Technology Unit, Strategy and Resources Management, Faculty of Medical Technology, Mahidol University</p></article>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact us</h2>
+        <p>For project inquiries or collaborations, email me directly.</p>
+        <a className="action" href="mailto:vikornsak@gmail.com">vikornsak@gmail.com</a>
       </section>
     </main><footer>Vikornsak Raknoo</footer>
   </>
