@@ -30,3 +30,5 @@ footer { padding-block: 2rem; border-top: 1px solid #c9d2c3; }
 @media (max-width: 420px) {
   header { flex-wrap: wrap; }
 }
+.contact-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.contact-links .action { margin-top: 0; }

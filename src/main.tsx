@@ -35,7 +35,10 @@ function Portfolio() {
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact us</h2>
         <p>For project inquiries or collaborations, email me directly.</p>
-        <a className="action" href="mailto:vikornsak@gmail.com">vikornsak@gmail.com</a>
+        <div className="contact-links">
+          <a className="action" href="mailto:vikornsak@gmail.com">vikornsak@gmail.com</a>
+          <a className="action" href="https://github.com/kpdevspace">GitHub · kpdevspace</a>
+        </div>
       </section>
     </main><footer>Vikornsak Raknoo</footer>
   </>
