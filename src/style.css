@@ -19,3 +19,7 @@ article { border-top: 1px solid #a8b9a4; padding-block: 1.4rem; }
 .practice { max-width: 46rem; margin-top: 1rem; }
 footer { padding-block: 2rem; border-top: 1px solid #c9d2c3; }
 @media(max-width: 640px) { .intro { grid-template-columns: 1fr; } .intro img { max-height: 18rem; } nav { font-size: .85rem; } }
+.projects { width: 100%; border-collapse: collapse; text-align: left; }
+.projects th, .projects td { border-bottom: 1px solid #c9d2c3; padding: .85rem .5rem; vertical-align: top; overflow-wrap: anywhere; }
+.projects thead { background: #e7eddf; }
+.projects th { width: 49%; font-weight: 600; }
