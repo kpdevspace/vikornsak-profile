@@ -32,20 +32,30 @@ class Calendar(HTMLParser):
             self.tooltip = None
 
 
-calendar = Calendar()
-with urlopen('https://github.com/users/kpdevspace/contributions', timeout=20) as response:
-    html = response.read().decode()
+# kpdevspace joined GitHub in March 2013.
+today = date.today()
+totals = {}
+for year in range(2013, today.year + 1):
+    first = date(year, 1, 1)
+    last = min(today, date(year, 12, 31))
+    url = f'https://github.com/users/kpdevspace/contributions?from={first}&to={year}-12-31'
+    calendar = Calendar()
+    with urlopen(url, timeout=20) as response:
+        html = response.read().decode()
     calendar.feed(html)
-days = sorted(calendar.days)
-if not 360 <= len(days) <= 371 or (days[-1] - days[0]).days + 1 != len(days):
-    raise ValueError('Incomplete GitHub contribution calendar')
+    days = sorted(day for day in calendar.days if first <= day <= last)
+    if len(days) != (last - first).days + 1:
+        raise ValueError(f'Incomplete calendar for {year}')
+    annual = 0
+    for day in days:
+        cell, _ = calendar.days[day]
+        count = calendar.counts[cell]
+        key = day.strftime('%m-%d')
+        totals[key] = totals.get(key, 0) + count
+        annual += count
+    match = re.search(rf'([0-9,]+)\s+contributions?\s+in {year}', html)
+    if not match or int(match[1].replace(',', '')) != annual:
+        raise ValueError(f'Contribution count mismatch for {year}')
 
-records = []
-for day in days:
-    cell, level = calendar.days[day]
-    records.append(dict(date=day.isoformat(), level=level, count=calendar.counts[cell]))
-
-total = re.search(r'([0-9,]+)\s+contributions?\s+in the last year', html)
-if not total or int(total[1].replace(',', '')) != sum(day['count'] for day in records):
-    raise ValueError('Daily counts differ from the GitHub annual total')
-Path('src/contributions.json').write_text(json.dumps(records, indent=2) + '\n')
+data = dict(firstYear=2013, lastYear=today.year, totals=dict(sorted(totals.items())))
+Path('src/contributions.json').write_text(json.dumps(data, indent=2) + '\n')

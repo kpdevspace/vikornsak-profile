@@ -1,47 +1,47 @@
 import { useState } from 'react'
-import days from './contributions.json'
+import calendar from './contributions.json'
 
+const days = Object.entries(calendar.totals)
+const months = Array.from({ length: 12 }, (_, month) =>
+  new Date(Date.UTC(2000, month, 1)).toLocaleString('en', { month: 'short', timeZone: 'UTC' }))
 const colors = ['#28483e', '#496e50', '#75a367', '#a4c784', '#dcf4ac']
-const total = days.reduce((sum, day) => sum + day.count, 0)
-const offset = new Date(days[0].date).getUTCDay()
-const width = 26 + 14 * Math.ceil((days.length + offset) / 7)
-const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' })
+const peak = Math.max(1, ...days.map(([, count]) => count))
+const period = calendar.firstYear + '–' + calendar.lastYear
 
-function describe(day: typeof days[number]) {
-  return dateFormat.format(new Date(day.date)) + ' · ' + day.count + (day.count === 1 ? ' contribution' : ' contributions')
+function describe(index: number) {
+  const [key, count] = days[index]
+  const [month, day] = key.split('-').map(Number)
+  return months[month - 1] + ' ' + day + ' · ' + count + (count === 1 ? ' contribution' : ' contributions') + ' across ' + period
 }
 
 export function Contributions() {
-  const [selected, select] = useState(days.length - 1)
+  const [selected, select] = useState<number | null>(null)
   return <figure className="activity">
-    <figcaption>GitHub contributions</figcaption>
-    <p><strong>{total.toLocaleString('en')}</strong> contributions in the last year</p>
+    <figcaption>GitHub contributions · All years</figcaption>
     <div className="calendar-scroll">
-      <svg viewBox={`0 0 ${width} 117`} aria-label="Daily contributions" role="group">
-        {['Mon', 'Wed', 'Fri'].map((label, i) => <text key={label} x="0" y={42 + 28*i}>{label}</text>)}
-        {days.map((day, index) => {
-          const slot = index + offset
-          const x = 26 + 14 * Math.floor(slot / 7)
-          const y = 19 + 14 * (slot % 7)
-          return <g key={day.date}>
-            {day.date.endsWith('-01') && x < width - 22 && <text x={x} y="11">{new Date(day.date).toLocaleString('en', {month:'short', timeZone:'UTC'})}</text>}
-            <rect x={x} y={y} width="12" height="12" rx="2" fill={colors[day.level]}
-              role="button" aria-label={describe(day)} aria-pressed={index === selected}
-              tabIndex={index === selected ? 0 : -1}
-              onFocus={() => select(index)} onPointerEnter={() => select(index)} onClick={() => select(index)}
-              onKeyDown={event => {
-                const steps: Record<string, number> = {ArrowRight: 7, ArrowLeft: -7, ArrowUp: -1, ArrowDown: 1}
-                if (event.key in steps) {
-                  event.preventDefault()
-                  const next = Math.max(0, Math.min(days.length - 1, index + steps[event.key]))
-                  event.currentTarget.ownerSVGElement?.querySelectorAll('rect')[next]?.focus()
-                }
-              }} />
-          </g>
+      <svg viewBox="0 0 472 191" role="group" aria-label={'Contributions by month and day across ' + period}>
+        {[1, 5, 10, 15, 20, 25, 31].map(day =>
+          <text key={day} x={30 + 14 * (day - 1)} y="11">{day}</text>)}
+        {months.map((month, i) => <text key={month} x="0" y={29 + 14 * i}>{month}</text>)}
+        {days.map(([key, count], index) => {
+          const [month, day] = key.split('-').map(Number)
+          const level = Math.ceil(4 * Math.log1p(count) / Math.log1p(peak))
+          return <rect key={key} x={30 + 14 * (day - 1)} y={19 + 14 * (month - 1)}
+            width="12" height="12" rx="2" fill={colors[level]} role="button"
+            aria-label={describe(index)} aria-pressed={selected === index}
+            tabIndex={index === (selected ?? 0) ? 0 : -1}
+            onFocus={() => select(index)} onPointerEnter={() => select(index)} onClick={() => select(index)}
+            onKeyDown={event => {
+              const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+              if (step) {
+                event.preventDefault()
+                event.currentTarget.ownerSVGElement?.querySelectorAll('rect')[index + step]?.focus()
+              }
+              if (event.key === 'Escape') select(null)
+            }} />
         })}
       </svg>
     </div>
-    <p aria-live="polite">{describe(days[selected])}</p>
-    <small>{days.filter(day => day.count > 0).length} active days · {days[0].date} – {days[days.length-1].date} · Brighter squares indicate more activity.</small>
+    <output aria-live="polite">{selected !== null && describe(selected)}</output>
   </figure>
 }
