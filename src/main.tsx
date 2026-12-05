@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import './style.css'
 
+import { Contributions } from './Contributions'
 import { projectGroups } from './projects'
 
 function Portfolio() {
@@ -39,13 +40,7 @@ function Portfolio() {
           <a className="action" href="mailto:vikornsak@gmail.com">vikornsak@gmail.com</a>
           <a className="action" href="https://github.com/kpdevspace">GitHub · kpdevspace</a>
         </div>
-        <figure className="activity">
-          <figcaption>GitHub contributions</figcaption>
-          <div className="calendar-scroll" tabIndex={0} role="region" aria-label="Scrollable activity calendar">
-            <img src="./contributions.svg" width="765" height="145" loading="lazy"
-              alt="Daily GitHub contributions for kpdevspace over the past year. Brighter squares indicate more activity." />
-          </div>
-        </figure>
+        <Contributions />
       </section>
     </main><footer>Vikornsak Raknoo</footer>
   </>

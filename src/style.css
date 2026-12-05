@@ -35,4 +35,8 @@ footer { padding-block: 2rem; border-top: 1px solid #c9d2c3; }
 .activity { margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); border-radius: .8rem; color: #eff4e6; background: #163c32; }
 .activity figcaption { margin-bottom: 1.25rem; font: 1.5rem Georgia, serif; }
 .calendar-scroll { overflow-x: auto; }
-.calendar-scroll img { display: block; width: 100%; min-width: 640px; height: auto; }
+.calendar-scroll svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.calendar-scroll { margin-block: 1rem; }
+.calendar-scroll text { font: 10px Arial, sans-serif; fill: #dce9d8; }
+.calendar-scroll rect { cursor: pointer; }
+.calendar-scroll rect[aria-pressed=true] { stroke: white; stroke-width: 1.5px; }
