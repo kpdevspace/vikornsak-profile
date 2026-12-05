@@ -1,47 +1,36 @@
-import { useState } from 'react'
 import calendar from './contributions.json'
 
-const days = Object.entries(calendar.totals)
-const months = Array.from({ length: 12 }, (_, month) =>
-  new Date(Date.UTC(2000, month, 1)).toLocaleString('en', { month: 'short', timeZone: 'UTC' }))
-const colors = ['#28483e', '#496e50', '#75a367', '#a4c784', '#dcf4ac']
-const peak = Math.max(1, ...days.map(([, count]) => count))
-const period = calendar.firstYear + '–' + calendar.lastYear
-
-function describe(index: number) {
-  const [key, count] = days[index]
-  const [month, day] = key.split('-').map(Number)
-  return months[month - 1] + ' ' + day + ' · ' + count + (count === 1 ? ' contribution' : ' contributions') + ' across ' + period
-}
+const colors = ['#eff2f5', '#aceebb', '#4ac26b', '#2da44e', '#116329']
+const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
+// A common leap-year layout keeps February 29 visible across all source years.
+// January 1, 2012 was a Sunday, the first row of a GitHub calendar week.
+const cells = Object.entries(calendar.totals).sort().map(([key, count], index) => ({
+  key,
+  count,
+  monthLabel: key.endsWith('-01') ? monthName.format(new Date('2012-' + key + 'T00:00:00Z')) : '',
+  x: 30 + Math.floor(index / 7) * 14,
+  y: 18 + index % 7 * 14,
+}))
+const peak = Math.max(1, ...cells.map(cell => cell.count))
 
 export function Contributions() {
-  const [selected, select] = useState<number | null>(null)
   return <figure className="activity">
     <figcaption>GitHub contributions · All years</figcaption>
     <div className="calendar-scroll">
-      <svg viewBox="0 0 472 191" role="group" aria-label={'Contributions by month and day across ' + period}>
-        {[1, 5, 10, 15, 20, 25, 31].map(day =>
-          <text key={day} x={30 + 14 * (day - 1)} y="11">{day}</text>)}
-        {months.map((month, i) => <text key={month} x="0" y={29 + 14 * i}>{month}</text>)}
-        {days.map(([key, count], index) => {
-          const [month, day] = key.split('-').map(Number)
-          const level = Math.ceil(4 * Math.log1p(count) / Math.log1p(peak))
-          return <rect key={key} x={30 + 14 * (day - 1)} y={19 + 14 * (month - 1)}
-            width="12" height="12" rx="2" fill={colors[level]} role="button"
-            aria-label={describe(index)} aria-pressed={selected === index}
-            tabIndex={index === (selected ?? 0) ? 0 : -1}
-            onFocus={() => select(index)} onPointerEnter={() => select(index)} onClick={() => select(index)}
-            onKeyDown={event => {
-              const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
-              if (step) {
-                event.preventDefault()
-                event.currentTarget.ownerSVGElement?.querySelectorAll('rect')[index + step]?.focus()
-              }
-              if (event.key === 'Escape') select(null)
-            }} />
-        })}
+      <svg viewBox="0 0 774 118" role="img" aria-label={`Public contributions from ${calendar.firstYear} through ${calendar.lastYear}, combined by month and day on a shared leap-year calendar.`}>
+        {['Mon', 'Wed', 'Fri'].map((label, index) =>
+          <text key={label} x="0" y={41 + index * 28}>{label}</text>)}
+        {cells.map(({ key, count, monthLabel, x, y }) =>
+          <g key={key}>
+            {monthLabel && <text x={x} y="11">{monthLabel}</text>}
+            <rect x={x} y={y} width="11" height="11" rx="2"
+              fill={colors[Math.ceil(4 * Math.log1p(count) / Math.log1p(peak))]} />
+          </g>)}
       </svg>
     </div>
-    <output aria-live="polite">{selected !== null && describe(selected)}</output>
+    <div className="calendar-key" aria-hidden="true">Less
+      {colors.map(color => <span key={color} style={{ backgroundColor: color }} />)}
+      More
+    </div>
   </figure>
 }
