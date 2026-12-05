@@ -32,3 +32,7 @@ footer { padding-block: 2rem; border-top: 1px solid #c9d2c3; }
 }
 .contact-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .contact-links .action { margin-top: 0; }
+.activity { margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); border-radius: .8rem; color: #eff4e6; background: #163c32; }
+.activity figcaption { margin-bottom: 1.25rem; font: 1.5rem Georgia, serif; }
+.calendar-scroll { overflow-x: auto; }
+.calendar-scroll img { display: block; width: 100%; min-width: 640px; height: auto; }
