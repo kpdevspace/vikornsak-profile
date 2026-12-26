@@ -5,7 +5,87 @@ import { DirectoryCover, type Project } from "./DirectoryCover";
 
 type Slide = readonly [string, string];
 // Only reviewed public excerpts belong here or in public/work.
-const extras: Partial<Record<Project[3], Slide[]>> = {
+const extras: Record<Project[3], [Slide, ...Slide[]]> = {
+  akira: [
+    ["akira-mobile", "Mobile prototype · Questions for schools"],
+  ],
+  extractor: [
+    ["extractor-dashboard", "Empty dashboard before a report is added"],
+  ],
+  clinic: [
+    ["clinic-mobile", "Mobile design preview · CareOne landing page"],
+    ["clinic-network", "Design preview · Clinic network"],
+  ],
+  weather: [
+    ["weather-map", "Thailand map from the demo · © OpenStreetMap contributors"],
+    ["weather-glossary", "Demo glossary of space weather terms"],
+  ],
+  enterprise: [
+    ["enterprise-filter", "Report filters · Date range and business unit"],
+  ],
+  inventory: [
+    ["inventory-actions", "Stock controls · Issue, receive and count"],
+  ],
+  concrete: [
+    ["concrete-orders", "Mobile header · Orders in progress"],
+  ],
+  airport: [
+    ["airport-view", "Visual tracking view · Anonymous markers"],
+  ],
+  university: [
+    ["university-publications", "Research project tabs · Publications"],
+  ],
+  funding: [
+    ["funding-search", "Research funding search controls"],
+  ],
+  registration: [
+    ["registration-summary", "Portfolio overview · Registration design skills"],
+  ],
+  blueprint: [
+    ["blueprint-summary", "Portfolio overview · Data architecture skills"],
+  ],
+  swift: [
+    ["swift-intro", "Course introduction from the README"],
+  ],
+  voice: [
+    ["voice-checks", "README excerpt · Automated quality checks"],
+  ],
+  governance: [
+    ["governance-toolbar", "Process viewer · Zoom controls"],
+  ],
+  gov: [
+    ["gov-coverage", "Rendered template · Coverage panel header"],
+  ],
+  platform: [
+    ["platform-access", "Rendered component · Blank sign-in form"],
+  ],
+  member: [
+    ["member-confirm", "Rendered template · Password reset confirmation"],
+  ],
+  flask: [
+    ["flask-invoice", "Rendered template · Blank invoice form"],
+  ],
+  forms: [
+    ["forms-product", "Rendered template · Product fields"],
+  ],
+  chat: [
+    ["chat-results", "Rendered template · Empty results and CSV export"],
+  ],
+  performance: [
+    ["performance-feedback", "Component preview · Feedback inbox before the first review"],
+  ],
+  survey: [
+    ["survey-success", "Component preview · Assessment confirmation"],
+  ],
+  strategy: [
+    ["strategy-search", "Component preview · Search by project or KPI"],
+  ],
+  prompt: [
+    ["prompt-create", "Component preview · New prompt title"],
+  ],
+  med: [
+    ["med-notes", "Component preview · Blank assessment notes"],
+  ],
   hearing: [["hearing-start", "Start a hearing test"], ["hearing-end", "Test completion screen"]],
   mobile: [["mobile-scan", "Scanner view in the iOS prototype"]],
   reports: [["reports-ask", "Question workspace header"]],
@@ -20,7 +100,7 @@ export function Directory() {
   const [index, setIndex] = useState(0);
   const touch = useRef<React.Touch | null>(null);
   const slides: Slide[] = selected
-    ? [[selected[3], selected[4]], ...(extras[selected[3]] ?? [])]
+    ? [[selected[3], selected[4]], ...extras[selected[3]]]
     : [];
   const multiple = slides.length > 1;
   function move(step: number) {
