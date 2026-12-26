@@ -101,7 +101,7 @@ body:has(dialog[open]) { overflow: hidden; }
   padding: 1rem .4rem;
 }
 .directory-open:hover, .directory-open:focus-visible { background: #e9eee0; }
-.directory-open img, .directory-dialog img {
+.directory-cover, .directory-dialog img {
   background: white;
   border: 1px solid #d9ded4;
   border-radius: .45rem;
@@ -118,8 +118,31 @@ body:has(dialog[open]) { overflow: hidden; }
 .directory-dialog figcaption { color: #476154; margin-top: .7rem; font-size: .83rem; text-align: center; }
 @media (max-width: 700px) {
   .directory-open { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .4rem .7rem; padding-inline: 0; }
-  .directory-open img { grid-column: 1 / -1; height: clamp(8rem, 43vw, 13rem); }
+  .directory-cover { grid-column: 1 / -1; height: auto; aspect-ratio: 1.75; }
   .directory-open .tools { grid-column: 1; }
   .directory-open > span:last-child { grid-area: 2 / 2; align-self: start; }
   .directory-open .summary { font-size: .85rem; }
 }
+.directory-cover { overflow: hidden; }
+.directory-icon { background-color: #d2e7df; color: #23584c; }
+.directory-list li:nth-child(3n+2) .directory-icon { background-color: #d5e0e4; color: #426780; }
+.directory-list li:nth-child(3n) .directory-icon { background-color: #eee1c9; color: #936135; }
+.icon-sheet {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 34px;
+  background: #fffef8;
+  border-radius: 16px;
+  box-shadow: 0 14px 0 #ffffff85, 0 24px 30px #18342622;
+  transform: rotate(-5deg);
+}
+.directory-list li:nth-child(even) .icon-sheet { transform: rotate(5deg); }
+.icon-sheet i { display: block; width: 80px; height: 10px; background: currentColor; opacity: .35; border-radius: 6px; margin: 13px 0; }
+.icon-sheet i:last-child { width: 50px; }
+.slide-frame { display: grid; place-items: center; height: min(43dvh, 22rem); touch-action: pan-y pinch-zoom; }
+.directory-dialog .slide-frame img { max-height: min(43dvh, 22rem); }
+.directory-dialog figcaption { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.directory-dialog figcaption span { flex: 1; }
+.directory-dialog figcaption button { width: 44px; height: 44px; border-radius: 50%; background: #163c32; color: white; font-size: 1.3rem; }
+.directory-dialog figcaption button:hover { background: #376858; }

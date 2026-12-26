@@ -1,11 +1,31 @@
 import { useRef, useState } from "react";
 import { projectGroups } from "./projects";
 
-type Project = (typeof projectGroups)[number]["projects"][number];
+import { DirectoryCover, type Project } from "./DirectoryCover";
+
+type Slide = readonly [string, string];
+// Only reviewed public excerpts belong here or in public/work.
+const extras: Partial<Record<Project[3], Slide[]>> = {
+  hearing: [["hearing-start", "Start a hearing test"], ["hearing-end", "Test completion screen"]],
+  mobile: [["mobile-scan", "Scanner view in the iOS prototype"]],
+  reports: [["reports-ask", "Question workspace header"]],
+  courses: [["courses-detail", "Course detail with sample content"]],
+  solar: [["solar-options", "Package comparison header"]],
+  portfolio: [["portfolio-selected", "Selected work gallery"]],
+};
 
 export function Directory() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<Project>();
+  const [index, setIndex] = useState(0);
+  const touch = useRef<React.Touch | null>(null);
+  const slides: Slide[] = selected
+    ? [[selected[3], selected[4]], ...(extras[selected[3]] ?? [])]
+    : [];
+  const multiple = slides.length > 1;
+  function move(step: number) {
+    setIndex(i => (i + step + slides.length) % slides.length);
+  }
   return (
     <section id="work">
       <h2>Project directory</h2>
@@ -25,16 +45,13 @@ export function Directory() {
                     aria-haspopup="dialog"
                     aria-label={"View " + name}
                     onClick={() => {
+                      setIndex(0);
                       setSelected(project);
                       dialog.current?.showModal();
                       dialog.current?.scrollTo(0, 0);
                     }}
                   >
-                    <img
-                      loading="lazy"
-                      src={"./work/" + image + ".webp"}
-                      alt=""
-                    />
+                    <DirectoryCover slug={image} />
                     <span>
                       <strong>{name}</strong>
                       <span className="summary">{summary}</span>
@@ -51,6 +68,12 @@ export function Directory() {
       <dialog
         className="directory-dialog"
         ref={dialog}
+        onClose={() => setSelected(undefined)}
+        onKeyDown={event => {
+          if (!multiple) return;
+          if (event.key === "ArrowLeft") move(-1);
+          if (event.key === "ArrowRight") move(1);
+        }}
         aria-labelledby="directory-title"
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
@@ -68,12 +91,34 @@ export function Directory() {
             <>
               <h3 id="directory-title">{selected[0]}</h3>
               <figure>
-                <img
-                  key={selected[3]}
-                  src={"./work/" + selected[3] + ".webp"}
-                  alt={selected[0] + " — " + selected[4]}
-                />
-                <figcaption>{selected[4]}</figcaption>
+                <div
+                  className={multiple ? "slide-frame" : undefined}
+                  onTouchStart={event => {
+                    touch.current = event.touches.length === 1 ? event.touches[0] : null;
+                  }}
+                  onTouchEnd={event => {
+                    if (!multiple || !touch.current) return;
+                    const end = event.changedTouches[0];
+                    const dx = end.clientX - touch.current.clientX;
+                    const dy = end.clientY - touch.current.clientY;
+                    touch.current = null;
+                    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+                  }}
+                >
+                  <img
+                    key={slides[index][0]}
+                    src={"./work/" + slides[index][0] + ".webp"}
+                    alt={selected[0] + " — " + slides[index][1]}
+                  />
+                </div>
+                <figcaption>
+                  {multiple && <button aria-label="Previous image" onClick={() => move(-1)}>←</button>}
+                  <span aria-live="polite" aria-atomic="true">
+                    {multiple && <b>{index + 1} / {slides.length} · </b>}
+                    {slides[index][1]}
+                  </span>
+                  {multiple && <button aria-label="Next image" onClick={() => move(1)}>→</button>}
+                </figcaption>
               </figure>
               <p>{selected[5]}</p>
               {selected[1] !== "—" && <p className="stack">{selected[1]}</p>}
