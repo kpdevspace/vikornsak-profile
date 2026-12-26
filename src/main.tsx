@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./style.css";
 
 import { Contributions } from "./Contributions";
-import { projectGroups } from "./projects";
+import { Directory } from "./Directory";
 
 function Portfolio() {
   return (
@@ -70,36 +70,7 @@ function Portfolio() {
             </article>
           </div>
         </section>
-        <section id="work">
-          <h2>Project directory</h2>
-          {projectGroups.map((group) => (
-            <article className="work-group" key={group.title}>
-              <h3>
-                {group.title} <small>({group.projects.length})</small>
-              </h3>
-              <p>{group.description}</p>
-              <table className="projects" aria-label={group.title}>
-                <thead>
-                  <tr>
-                    <th scope="col">Project</th>
-                    <th scope="col">Technologies</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {group.projects.map(([name, technologies, description]) => (
-                    <tr key={name}>
-                      <th scope="row">
-                        {name}
-                        <span className="summary">{description}</span>
-                      </th>
-                      <td>{technologies}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </article>
-          ))}
-        </section>
+        <Directory />
         <section id="experience">
           <h2>Experience</h2>
           <article>
