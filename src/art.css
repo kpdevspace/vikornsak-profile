@@ -1,0 +1,223 @@
+.project-art {
+  height: 265px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dfe5d0;
+  overflow: hidden;
+  position: relative;
+}
+.project-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#50684120 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.window-art {
+  width: 70%;
+  background: #f8f9f1;
+  border: 1px solid #9cae80;
+  border-radius: 6px;
+  box-shadow: 13px 14px 0 #bbc8a180;
+  position: relative;
+  transform: rotate(-4deg);
+  transition: transform 0.4s;
+}
+.project-card:hover .window-art {
+  transform: rotate(-1deg) translateY(-4px);
+}
+.window-bar {
+  padding: 11px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  border-bottom: 1px solid #d8dfc9;
+}
+.window-bar > i {
+  width: 4px;
+  height: 4px;
+  background: #a5b28d;
+  border-radius: 50%;
+}
+.window-bar > span {
+  font-size: 6px;
+  margin-left: 20px;
+  color: #6f8056;
+  letter-spacing: 1.3px;
+}
+.window-body {
+  display: grid;
+  grid-template-columns: 17% 1fr;
+  gap: 15px;
+  padding: 15px 16px 19px;
+}
+.window-body aside {
+  border-right: 1px solid #dde3d2;
+}
+.window-body aside i {
+  display: block;
+  width: 60%;
+  height: 4px;
+  background: #c4ceb3;
+  margin: 7px 0 10px;
+}
+.mini-cards {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mini-cards i {
+  display: block;
+  background: #e2e8d3;
+  flex: 1;
+  height: 28px;
+  border: 1px solid #d6dfc6;
+  border-radius: 2px;
+}
+.mini-chart {
+  height: 75px;
+  border-bottom: 1px solid #bdc9a7;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  padding: 0 7px;
+}
+.mini-chart i {
+  flex: 1;
+  background: #98ac78;
+  height: 30%;
+  border-radius: 2px 2px 0 0;
+}
+.mini-chart i:nth-child(2n) {
+  height: 65%;
+  background: #4c7355;
+}
+.mini-chart i:nth-child(3n) {
+  height: 85%;
+}
+.enterprise {
+  background: #e3dfd0;
+}
+.enterprise .window-art {
+  transform: rotate(4deg);
+}
+.enterprise .mini-chart i {
+  background: #af9570;
+}
+.enterprise .mini-chart i:nth-child(2n) {
+  background: #796b4e;
+}
+.hearing {
+  background: #cbdacd;
+}
+.wave {
+  height: 140px;
+  width: 70%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+}
+.wave i {
+  flex: 1;
+  min-width: 2px;
+  max-width: 9px;
+  background: #527c63;
+  border-radius: 20px;
+}
+.wave i:nth-child(3n) {
+  background: #8ca680;
+}
+.logistics {
+  background: #e0d7c2;
+}
+.process-flow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  position: relative;
+  transform: rotate(-4deg);
+}
+.process-flow > span {
+  width: 85px;
+  height: 95px;
+  background: #f3eee1;
+  border: 1px solid #b0a285;
+  box-shadow: 5px 6px 0 #b9ad9260;
+  border-radius: 6px;
+  font-size: 9px;
+  line-height: 2.5;
+  padding: 20px 14px;
+  color: #998569;
+}
+.process-flow b {
+  font-size: 13px;
+  font-weight: 500;
+  color: #746449;
+}
+.process-flow > i {
+  width: 20px;
+  height: 1px;
+  background: #a09174;
+}
+.membership {
+  background: #d1d8cd;
+}
+.member-card {
+  width: 58%;
+  background: #264a3e;
+  color: #e6ead2;
+  padding: 21px;
+  border-radius: 8px;
+  transform: rotate(-8deg);
+  position: relative;
+  box-shadow: 10px 10px 0 #82927740;
+}
+.member-card > span {
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+.member-card > div {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1.4;
+}
+.card-mark {
+  font-size: 35px;
+  font-family: serif;
+}
+.member-card > small {
+  font-size: 6px;
+  letter-spacing: 1.5px;
+}
+.screening {
+  background: #deded0;
+}
+.health-art {
+  width: 170px;
+  background: #f6f5ed;
+  border-radius: 10px;
+  padding: 24px;
+  transform: rotate(5deg);
+  box-shadow: 10px 10px 0 #b5baa060;
+  position: relative;
+}
+.health-art > span {
+  display: block;
+  font-size: 40px;
+  line-height: 1;
+  color: #557957;
+  margin-bottom: 14px;
+}
+.health-art > div {
+  height: 5px;
+  background: #c1cbb1;
+  margin: 10px 0;
+}
+.health-art > div:last-child {
+  width: 60%;
+}
