@@ -23,17 +23,15 @@ const covers = {
 export function DirectoryCover({ slug }: { slug: Project[3] }) {
   const Icon = covers[slug];
   return (
-    <svg aria-hidden="true" className="directory-cover" viewBox="0 0 400 265" preserveAspectRatio="xMidYMid slice">
-      <foreignObject width="400" height="265">
-        {typeof Icon === "string" ? <ProjectArt kind={Icon} /> : (
-          <div className="project-art directory-icon">
-            <div className="icon-sheet">
-              <Icon size={88} strokeWidth={1.5} />
-              <div><i /><i /><i /></div>
-            </div>
+    <div aria-hidden="true" className="directory-cover">
+      {typeof Icon === "string" ? <ProjectArt kind={Icon} /> : (
+        <div className="project-art directory-icon">
+          <div className="icon-sheet">
+            <Icon size={88} strokeWidth={1.5} />
+            <div><i /><i /><i /></div>
           </div>
-        )}
-      </foreignObject>
-    </svg>
+        </div>
+      )}
+    </div>
   );
 }

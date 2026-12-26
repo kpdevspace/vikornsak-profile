@@ -123,7 +123,23 @@ body:has(dialog[open]) { overflow: hidden; }
   .directory-open > span:last-child { grid-area: 2 / 2; align-self: start; }
   .directory-open .summary { font-size: .85rem; }
 }
-.directory-cover { overflow: hidden; }
+/* Keep the 400px artwork inside its own grid cell, including in WebKit. */
+.directory-cover {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  contain: paint;
+  min-width: 0;
+}
+.directory-cover > .project-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  transform: translate(-50%, -50%) scale(.36);
+  /* Convert the ratio of container width to design width to a unitless scale. */
+  transform: translate(-50%, -50%) scale(tan(atan2(100cqw, 400px)));
+}
 .directory-icon { background-color: #d2e7df; color: #23584c; }
 .directory-list li:nth-child(3n+2) .directory-icon { background-color: #d5e0e4; color: #426780; }
 .directory-list li:nth-child(3n) .directory-icon { background-color: #eee1c9; color: #936135; }
